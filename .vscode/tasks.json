@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // build.ps1 runs mp (-> .a65) then mads (-> .prg + listing +
+            // labels); a script file avoids the quoting mess of nested
+            // "powershell -Command" strings.
+            "label": "madpascal: build",
+            "type": "process",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\build.ps1",
+                "-Source",
+                "examples\\bounce.pas"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

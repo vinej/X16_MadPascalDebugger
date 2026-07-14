@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "madpascal",
+            "request": "launch",
+            "name": "Debug bounce.pas in Box16",
+            "program": "${workspaceFolder}/examples/bounce.pas",
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": true,
+            "preLaunchTask": "madpascal: build"
+        }
+    ]
+}

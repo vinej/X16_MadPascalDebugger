@@ -1,0 +1,150 @@
+{
+    "name": "x16-madpascal-debug",
+    "displayName": "X16 Mad Pascal Debugger",
+    "description": "Mad Pascal on the Commander X16: source-level debugging via the Box16 fork's binary monitor, plus syntax highlighting and completions for .pas files.",
+    "version": "0.1.0",
+    "publisher": "vinej",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/vinej/X16_MadPascalDebugger"
+    },
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Debuggers",
+        "Programming Languages"
+    ],
+    "main": "./extension.js",
+    "activationEvents": [
+        "onLanguage:madpascal"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "madpascal",
+                "aliases": [
+                    "Mad Pascal",
+                    "madpascal"
+                ],
+                "extensions": [
+                    ".pas"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "madpascal",
+                "scopeName": "source.madpascal",
+                "path": "./syntaxes/madpascal.tmLanguage.json"
+            }
+        ],
+        "breakpoints": [
+            {
+                "language": "madpascal"
+            }
+        ],
+        "debuggers": [
+            {
+                "type": "madpascal",
+                "label": "Mad Pascal X16 (Box16)",
+                "languages": [
+                    "madpascal"
+                ],
+                "configurationAttributes": {
+                    "launch": {
+                        "required": [
+                            "program"
+                        ],
+                        "properties": {
+                            "program": {
+                                "type": "string",
+                                "description": "The .pas source file that was compiled (the program, top of the uses tree)."
+                            },
+                            "cwd": {
+                                "type": "string",
+                                "description": "Directory mp was run from; source paths in the generated asm are relative to it. Default: the program's folder (or its parent when the program is in examples/)."
+                            },
+                            "buildDir": {
+                                "type": "string",
+                                "description": "Compiler output directory. Default: <cwd>/build"
+                            },
+                            "asm": {
+                                "type": "string",
+                                "description": "Generated .a65. Default: <buildDir>/<program-stem>.a65"
+                            },
+                            "prg": {
+                                "type": "string",
+                                "description": "Compiled PRG. Default: <buildDir>/<program-stem>.prg"
+                            },
+                            "box16": {
+                                "type": "string",
+                                "description": "Path to the Box16 fork (vinej/box16, branch binary-monitor). Default: this repo's emulator\\box16.exe."
+                            },
+                            "rom": {
+                                "type": "string",
+                                "description": "X16 rom.bin. Default: this repo's emulator\\rom.bin."
+                            },
+                            "stopOnEntry": {
+                                "type": "boolean",
+                                "description": "Break on the program's first statement.",
+                                "default": false
+                            },
+                            "syncBreakpoints": {
+                                "type": "boolean",
+                                "description": "Arm the source's `// $break` directives as breakpoints.",
+                                "default": true
+                            },
+                            "scale": {
+                                "type": "number",
+                                "description": "Box16 window scale.",
+                                "default": 1
+                            },
+                            "host": {
+                                "type": "string",
+                                "default": "127.0.0.1"
+                            },
+                            "port": {
+                                "type": "number",
+                                "default": 6502
+                            },
+                            "python": {
+                                "type": "string",
+                                "description": "Python 3 interpreter used to run the adapter.",
+                                "default": "python"
+                            }
+                        }
+                    }
+                },
+                "initialConfigurations": [
+                    {
+                        "type": "madpascal",
+                        "request": "launch",
+                        "name": "Debug Mad Pascal program",
+                        "program": "${workspaceFolder}/examples/bounce.pas",
+                        "cwd": "${workspaceFolder}",
+                        "stopOnEntry": true,
+                        "preLaunchTask": "madpascal: build"
+                    }
+                ],
+                "configurationSnippets": [
+                    {
+                        "label": "Mad Pascal X16: Launch in Box16",
+                        "description": "Build with mp+mads, run in the Box16 fork, debug at .pas source level",
+                        "body": {
+                            "type": "madpascal",
+                            "request": "launch",
+                            "name": "Debug ${1:program}.pas",
+                            "program": "^\"\\${workspaceFolder}/${1:program}.pas\"",
+                            "cwd": "^\"\\${workspaceFolder}\"",
+                            "stopOnEntry": true,
+                            "preLaunchTask": "madpascal: build"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

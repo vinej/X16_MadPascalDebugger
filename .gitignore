@@ -1,0 +1,31 @@
+# Third-party toolchain + library sources (see README table for where to
+# get them). All copied in but not committed.
+/madpascal-sdk/
+/mads-sdk/
+/binding/
+/units/
+/emulator/
+
+# Build / experiment output
+/build/
+*.prg
+*.PRG
+*.a65
+*.lab
+*.lst
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and emulator scratch
+*.log
+dump.txt
+dump-*.txt
+
+# OS / editor cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+*.swp

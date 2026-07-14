@@ -1,0 +1,110 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Mad Pascal",
+    "scopeName": "source.madpascal",
+    "patterns": [
+        { "include": "#comments" },
+        { "include": "#inline-asm" },
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#keywords" },
+        { "include": "#types" },
+        { "include": "#sub-definition" },
+        { "include": "#builtins" },
+        { "include": "#operators" }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "comment": "$break debugger directive -- highlighted so it stands out",
+                    "name": "comment.line.double-slash.madpascal",
+                    "match": "(//|\\{|\\(\\*)\\s*(\\$break)\\b",
+                    "captures": {
+                        "2": { "name": "keyword.control.directive.break.madpascal" }
+                    }
+                },
+                { "name": "comment.line.double-slash.madpascal", "match": "//.*$" },
+                { "name": "comment.block.curly.madpascal", "begin": "\\{", "end": "\\}" },
+                { "name": "comment.block.paren.madpascal", "begin": "\\(\\*", "end": "\\*\\)" }
+            ]
+        },
+        "inline-asm": {
+            "name": "meta.embedded.block.assembly.madpascal",
+            "begin": "(?i)\\basm\\b",
+            "end": "(?i)\\bend\\b",
+            "beginCaptures": {
+                "0": { "name": "keyword.control.madpascal" }
+            },
+            "endCaptures": {
+                "0": { "name": "keyword.control.madpascal" }
+            },
+            "patterns": [
+                { "name": "comment.line.semicolon.madpascal", "match": ";.*$" },
+                {
+                    "name": "keyword.other.opcode.madpascal",
+                    "match": "(?i)\\b(adc|and|asl|bbr[0-7]|bbs[0-7]|bcc|bcs|beq|bit|bmi|bne|bpl|bra|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dec|dex|dey|eor|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|phx|phy|pla|plp|plx|ply|rmb[0-7]|rol|ror|rti|rts|sbc|sec|sed|sei|smb[0-7]|sta|stp|stx|sty|stz|tax|tay|trb|tsb|tsx|txa|txs|tya|wai)\\b"
+                },
+                { "include": "#numbers" }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.single.madpascal",
+            "begin": "'",
+            "end": "'",
+            "patterns": [
+                { "name": "constant.character.escape.madpascal", "match": "''" }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                { "name": "constant.numeric.hex.madpascal", "match": "\\$[0-9a-fA-F]+" },
+                { "name": "constant.numeric.binary.madpascal", "match": "%[01]+" },
+                { "name": "constant.numeric.float.madpascal", "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b" },
+                { "name": "constant.numeric.decimal.madpascal", "match": "\\b\\d+\\b" }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.madpascal",
+                    "match": "(?i)\\b(if|then|else|case|of|for|to|downto|do|while|repeat|until|with|begin|end|break|continue|exit|goto|label)\\b"
+                },
+                {
+                    "name": "keyword.other.madpascal",
+                    "match": "(?i)\\b(program|unit|library|uses|interface|implementation|var|const|type|record|object|array|absolute|forward|external|inline)\\b"
+                },
+                {
+                    "name": "keyword.declaration.madpascal",
+                    "match": "(?i)\\b(procedure|function)\\b"
+                },
+                {
+                    "name": "keyword.operator.word.madpascal",
+                    "match": "(?i)\\b(and|or|not|xor|shl|shr|div|mod|in)\\b"
+                },
+                {
+                    "name": "constant.language.madpascal",
+                    "match": "(?i)\\b(true|false|nil)\\b"
+                }
+            ]
+        },
+        "types": {
+            "name": "storage.type.madpascal",
+            "match": "(?i)\\b(byte|shortint|word|smallint|integer|cardinal|boolean|char|pchar|real|single|pointer|string|text)\\b"
+        },
+        "sub-definition": {
+            "match": "(?i)\\b(?:procedure|function)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+            "captures": {
+                "1": { "name": "entity.name.function.madpascal" }
+            }
+        },
+        "builtins": {
+            "name": "support.function.builtin.madpascal",
+            "match": "(?i)\\b(writeln|write|readln|read|inc|dec|abs|sqr|sqrt|random|randomize|ord|chr|pred|succ|lo|hi|swap|sizeof|length|move|fillchar|halt|assign|reset|rewrite|close|val|str)\\b(?=\\s*[(;])"
+        },
+        "operators": {
+            "name": "keyword.operator.madpascal",
+            "match": ":=|<=|>=|<>|[-+*/<>=]|@|\\^"
+        }
+    }
+}
